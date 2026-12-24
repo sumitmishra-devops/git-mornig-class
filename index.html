@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git & GitHub Practice · static site</title>
+  <!-- Google Font & Font Awesome for clean look (optional but nice) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- modern reset / base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f9fafc;
+      color: #1e293b;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ----- container & layout ----- */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ----- header / hero ----- */
+    .hero {
+      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+      color: white;
+      padding: 3rem 0 2.5rem;
+      border-bottom: 6px solid #3b82f6;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 i {
+      color: #60a5fa;
+      margin-right: 10px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+      opacity: 0.9;
+      font-weight: 400;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      background: #3b82f6;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-top: 1.25rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* ----- main content cards ----- */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    @media (max-width: 680px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.8rem;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      border: 1px solid #e2e8f0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.1);
+      border-color: #cbd5e1;
+    }
+
+    .card i {
+      font-size: 2rem;
+      color: #3b82f6;
+      background: #eff6ff;
+      padding: 0.75rem;
+      border-radius: 16px;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .card h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+      color: #0f172a;
+    }
+
+    .card p {
+      color: #475569;
+      margin-bottom: 1.2rem;
+      font-size: 0.98rem;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+
+    .card li {
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.96rem;
+    }
+
+    .card li i {
+      font-size: 0.9rem;
+      color: #3b82f6;
+      background: none;
+      padding: 0;
+      margin: 0;
+      width: 1.2rem;
+      display: inline-block;
+    }
+
+    /* ----- git command preview (mini terminal) ----- */
+    .terminal {
+      background: #0b1120;
+      color: #e2e8f0;
+      padding: 1rem 1.25rem;
+      border-radius: 14px;
+      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      font-size: 0.85rem;
+      margin-top: 1.25rem;
+      border: 1px solid #334155;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .terminal .command {
+      color: #60a5fa;
+    }
+
+    .terminal .comment {
+      color: #94a3b8;
+    }
+
+    .terminal .line {
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    /* ----- repo / push section ----- */
+    .push-section {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem;
+      margin: 1rem 0 3rem;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.04);
+    }
+
+    .push-section h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .push-section h2 i {
+      color: #3b82f6;
+    }
+
+    .step-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .step {
+      flex: 1 1 200px;
+      background: #f8fafc;
+      border-radius: 18px;
+      padding: 1.2rem 1.2rem;
+      border-left: 4px solid #3b82f6;
+    }
+
+    .step .num {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #3b82f6;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.3rem;
+    }
+
+    .step code {
+      background: #e2e8f0;
+      padding: 0.2rem 0.5rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: #0f172a;
+      font-weight: 500;
+    }
+
+    /* ----- footer ----- */
+    footer {
+      background: #f1f5f9;
+      padding: 1.5rem 0;
+      text-align: center;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      margin-top: auto;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #3b82f6;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ----- utility ----- */
+    .text-gradient {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HERO / HEADER ===== -->
+  <header class="hero">
+    <div class="container">
+      <h1>
+        <i class="fas fa-code-branch"></i> 
+        Git & GitHub <span class="text-gradient">Practice</span>
+      </h1>
+      <p>Static site ready for your first commit, push, and pull requests.</p>
+      <div class="badge">
+        <i class="fas fa-rocket"></i>  index.html · practice repo
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="container">
+    <!-- Two cards: learn git / push workflow -->
+    <div class="main-grid">
+      <!-- Card 1: Git essentials -->
+      <div class="card">
+        <i class="fas fa-git-alt"></i>
+        <h2>Git essentials</h2>
+        <p>Use these commands locally to track changes and prepare your push.</p>
+        <ul>
+          <li><i class="fas fa-check-circle"></i> <code>git init</code> – start tracking</li>
+          <li><i class="fas fa-check-circle"></i> <code>git add .</code> – stage changes</li>
+          <li><i class="fas fa-check-circle"></i> <code>git commit -m "msg"</code> – snapshot</li>
+          <li><i class="fas fa-check-circle"></i> <code>git status</code> – check state</li>
+          <li><i class="fas fa-check-circle"></i> <code>git log --oneline</code> – history</li>
+        </ul>
+        <!-- mini terminal preview -->
+        <div class="terminal">
+          <span class="line"><span class="command">$ git add .</span></span>
+          <span class="line"><span class="command">$ git commit -m "add index.html"</span></span>
+          <span class="line"><span class="comment"># ready to push!</span></span>
+        </div>
+      </div>
+
+      <!-- Card 2: GitHub push flow -->
+      <div class="card">
+        <i class="fab fa-github"></i>
+        <h2>Push to GitHub</h2>
+        <p>Link your local repo to a remote and push your first commit.</p>
+        <ul>
+          <li><i class="fas fa-check-circle"></i> <code>git remote add origin &lt;url&gt;</code></li>
+          <li><i class="fas fa-check-circle"></i> <code>git branch -M main</code></li>
+          <li><i class="fas fa-check-circle"></i> <code>git push -u origin main</code></li>
+          <li><i class="fas fa-check-circle"></i> Create repo on GitHub first (no README)</li>
+          <li><i class="fas fa-check-circle"></i> Refresh GitHub to see index.html 🎉</li>
+        </ul>
+        <div class="terminal">
+          <span class="line"><span class="command">$ git remote add origin https://github.com/you/repo.git</span></span>
+          <span class="line"><span class="command">$ git push -u origin main</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Push workflow details / practice steps -->
+    <div class="push-section">
+      <h2><i class="fas fa-cloud-upload-alt"></i> Step‑by‑step push workflow</h2>
+      <div class="step-list">
+        <div class="step">
+          <div class="num">Step 1</div>
+          <p><strong>Create a repo</strong> on GitHub (no README, no .gitignore).</p>
+        </div>
+        <div class="step">
+          <div class="num">Step 2</div>
+          <p>In your project folder run <code>git init</code>.</p>
+        </div>
+        <div class="step">
+          <div class="num">Step 3</div>
+          <p>Stage & commit: <code>git add .</code> then <code>git commit -m "first"</code>.</p>
+        </div>
+        <div class="step">
+          <div class="num">Step 4</div>
+          <p>Rename branch: <code>git branch -M main</code> (if needed).</p>
+        </div>
+        <div class="step">
+          <div class="num">Step 5</div>
+          <p>Add remote: <code>git remote add origin &lt;your-repo-url&gt;</code>.</p>
+        </div>
+        <div class="step">
+          <div class="num">Step 6</div>
+          <p>Push: <code>git push -u origin main</code>.</p>
+        </div>
+      </div>
+      <p style="margin-top: 1.5rem; font-size: 0.95rem; color: #475569;">
+        <i class="fas fa-lightbulb" style="color: #f59e0b;"></i>
+        <strong>Tip:</strong> Edit this <code>index.html</code>, commit, and push again to practice. 
+        You can also create a new branch: <code>git checkout -b feature</code>.
+      </p>
+    </div>
+
+    <!-- small extra: reminder about .gitignore -->
+    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; background: #f1f5f9; padding: 1.2rem 1.8rem; border-radius: 20px; margin-bottom: 2.5rem; border: 1px solid #e2e8f0;">
+      <div>
+        <i class="fas fa-file-alt" style="color: #3b82f6; margin-right: 8px;"></i>
+        <strong>Optional:</strong> create a <code>.gitignore</code> to exclude files.
+      </div>
+      <div>
+        <i class="fas fa-code-branch" style="color: #8b5cf6; margin-right: 8px;"></i>
+        Practice branching: <code>git checkout -b update</code>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <p>
+        <i class="fas fa-heart" style="color: #ef4444;"></i> 
+        Built for Git & GitHub practice · 
+        <a href="https://docs.github.com/en/get-started/quickstart" target="_blank">GitHub Quickstart</a> · 
+        <a href="#" onclick="alert('Now edit index.html, commit, and push! 🚀'); return false;">click for tip</a>
+      </p>
+      <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.8;">
+        index.html · static site ready for push
+      </p>
+    </div>
+  </footer>
+
+  <!-- tiny script just for fun, doesn't affect git practice -->
+  <script>
+    // Just a friendly console reminder (optional)
+    console.log('🚀 Git & GitHub practice site ready. Edit, commit, push!');
+  </script>
+</body>
+</html>
