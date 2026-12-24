@@ -3,14 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Git & GitHub Practice · static site</title>
-  <!-- Google Font & Font Awesome for clean look (optional but nice) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+  <title>Sumit Mishra · AWS Cloud & DevOps</title>
+  <!-- Font Awesome 6 (free) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
-    /* ----- modern reset / base ----- */
+    /* ---------- RESET & GLOBAL ---------- */
     * {
       margin: 0;
       padding: 0;
@@ -18,381 +15,553 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #f9fafc;
-      color: #1e293b;
-      line-height: 1.6;
+      background-color: #0b0b0b;
+      color: #eaeef2;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      scroll-behavior: smooth;
       display: flex;
       flex-direction: column;
-      min-height: 100vh;
+      align-items: center;
     }
 
-    /* ----- container & layout ----- */
+    /* subtle grid texture (optional) */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(circle at 25% 30%, rgba(40, 40, 50, 0.3) 0%, transparent 40%),
+                        radial-gradient(circle at 75% 70%, rgba(30, 30, 40, 0.2) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
     .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
+      max-width: 1200px;
+      width: 100%;
+      padding: 2rem 1.5rem;
+      position: relative;
+      z-index: 2;
     }
 
-    /* ----- header / hero ----- */
-    .hero {
-      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
-      color: white;
-      padding: 3rem 0 2.5rem;
-      border-bottom: 6px solid #3b82f6;
-      text-align: center;
+    /* ---------- TYPOGRAPHY ---------- */
+    h1, h2, h3 {
+      font-weight: 500;
+      letter-spacing: -0.02em;
     }
 
-    .hero h1 {
+    h1 {
       font-size: 2.8rem;
       font-weight: 600;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.75rem;
-    }
-
-    .hero h1 i {
-      color: #60a5fa;
-      margin-right: 10px;
-    }
-
-    .hero p {
-      font-size: 1.2rem;
-      max-width: 600px;
-      margin: 0 auto;
-      opacity: 0.9;
-      font-weight: 400;
-    }
-
-    .hero .badge {
-      display: inline-block;
-      background: #3b82f6;
-      padding: 0.3rem 1rem;
-      border-radius: 30px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      margin-top: 1.25rem;
-      letter-spacing: 0.3px;
-    }
-
-    /* ----- main content cards ----- */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      margin: 3rem 0;
-    }
-
-    @media (max-width: 680px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero h1 {
-        font-size: 2.2rem;
-      }
-    }
-
-    .card {
-      background: white;
-      border-radius: 24px;
-      padding: 1.8rem;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
-      border: 1px solid #e2e8f0;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.1);
-      border-color: #cbd5e1;
-    }
-
-    .card i {
-      font-size: 2rem;
-      color: #3b82f6;
-      background: #eff6ff;
-      padding: 0.75rem;
-      border-radius: 16px;
-      margin-bottom: 1rem;
-      display: inline-block;
-    }
-
-    .card h2 {
-      font-size: 1.6rem;
-      font-weight: 600;
-      margin-bottom: 0.75rem;
-      letter-spacing: -0.01em;
-      color: #0f172a;
-    }
-
-    .card p {
-      color: #475569;
-      margin-bottom: 1.2rem;
-      font-size: 0.98rem;
-    }
-
-    .card ul {
-      list-style: none;
-      margin-top: 0.5rem;
-    }
-
-    .card li {
-      margin-bottom: 0.6rem;
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      font-size: 0.96rem;
-    }
-
-    .card li i {
-      font-size: 0.9rem;
-      color: #3b82f6;
-      background: none;
-      padding: 0;
-      margin: 0;
-      width: 1.2rem;
-      display: inline-block;
-    }
-
-    /* ----- git command preview (mini terminal) ----- */
-    .terminal {
-      background: #0b1120;
-      color: #e2e8f0;
-      padding: 1rem 1.25rem;
-      border-radius: 14px;
-      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
-      font-size: 0.85rem;
-      margin-top: 1.25rem;
-      border: 1px solid #334155;
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-
-    .terminal .command {
-      color: #60a5fa;
-    }
-
-    .terminal .comment {
-      color: #94a3b8;
-    }
-
-    .terminal .line {
-      display: block;
-      margin-bottom: 0.3rem;
-    }
-
-    /* ----- repo / push section ----- */
-    .push-section {
-      background: white;
-      border-radius: 24px;
-      padding: 2rem;
-      margin: 1rem 0 3rem;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.04);
-    }
-
-    .push-section h2 {
-      font-size: 1.8rem;
-      font-weight: 600;
-      margin-bottom: 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .push-section h2 i {
-      color: #3b82f6;
-    }
-
-    .step-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      margin-top: 1.5rem;
-    }
-
-    .step {
-      flex: 1 1 200px;
-      background: #f8fafc;
-      border-radius: 18px;
-      padding: 1.2rem 1.2rem;
-      border-left: 4px solid #3b82f6;
-    }
-
-    .step .num {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #3b82f6;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 0.3rem;
-    }
-
-    .step code {
-      background: #e2e8f0;
-      padding: 0.2rem 0.5rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      color: #0f172a;
-      font-weight: 500;
-    }
-
-    /* ----- footer ----- */
-    footer {
-      background: #f1f5f9;
-      padding: 1.5rem 0;
-      text-align: center;
-      color: #64748b;
-      border-top: 1px solid #e2e8f0;
-      margin-top: auto;
-      font-size: 0.9rem;
-    }
-
-    footer a {
-      color: #3b82f6;
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* ----- utility ----- */
-    .text-gradient {
-      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      background: linear-gradient(to right, #ffffff, #b0b8c5);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      margin-bottom: 0.25rem;
     }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #fff;
+    }
+
+    h2 i {
+      color: #6c8cff;
+      font-size: 1.6rem;
+      width: 2rem;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #e0e6f0;
+    }
+
+    .subhead {
+      font-size: 1rem;
+      color: #9aa8b9;
+      letter-spacing: 0.3px;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ---------- LAYOUT & CARDS ---------- */
+    .glass-card {
+      background: rgba(20, 22, 28, 0.75);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 28px;
+      padding: 2rem 2rem;
+      box-shadow: 0 25px 40px -15px rgba(0, 0, 0, 0.8);
+      transition: border-color 0.2s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(108, 140, 255, 0.2);
+    }
+
+    /* ---------- HERO SECTION ---------- */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      margin-bottom: 3.5rem;
+      align-items: center;
+    }
+
+    .hero-photo {
+      flex: 0 0 280px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .photo-frame {
+      width: 260px;
+      height: 300px;
+      border-radius: 30px;
+      overflow: hidden;
+      background: #111;
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .photo-frame:hover {
+      transform: scale(1.02);
+      box-shadow: 0 25px 35px -12px rgba(108, 140, 255, 0.25);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(1.05);
+      transition: filter 0.4s ease;
+    }
+
+    .photo-frame:hover img {
+      filter: grayscale(30%) contrast(1.1);
+    }
+
+    .hero-info {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1.2rem 0 1.5rem;
+    }
+
+    .badge {
+      background: rgba(108, 140, 255, 0.12);
+      border: 1px solid rgba(108, 140, 255, 0.25);
+      padding: 0.35rem 1.1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #b8c7ff;
+      letter-spacing: 0.2px;
+      backdrop-filter: blur(4px);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.2rem;
+      font-size: 1rem;
+    }
+
+    .contact-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: color 0.2s, transform 0.1s;
+    }
+
+    .contact-links a i {
+      color: #6c8cff;
+      width: 1.4rem;
+    }
+
+    .contact-links a:hover {
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* ---------- SUMMARY ---------- */
+    .summary {
+      margin-bottom: 3rem;
+    }
+
+    .summary p {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      max-width: 900px;
+    }
+
+    /* ---------- SKILLS ---------- */
+    .skills-section {
+      margin-bottom: 3rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-category {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 20px;
+      padding: 1.2rem 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .skill-category .category-title {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 600;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #a5b4fc;
+      margin-bottom: 0.9rem;
+    }
+
+    .skill-category .category-title i {
+      font-size: 1.1rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-tags span {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0.25rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: #d1dbe8;
+      transition: background 0.2s;
+    }
+
+    .skill-tags span:hover {
+      background: rgba(108, 140, 255, 0.15);
+      border-color: rgba(108, 140, 255, 0.3);
+    }
+
+    .learning {
+      border-left: 3px solid #6c8cff;
+      background: rgba(108, 140, 255, 0.05);
+    }
+
+    /* ---------- PROJECTS ---------- */
+    .projects-section {
+      margin-bottom: 3rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .project-card {
+      background: rgba(18, 20, 26, 0.8);
+      border-radius: 24px;
+      padding: 1.8rem 1.6rem;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: transform 0.25s ease, border-color 0.25s;
+      backdrop-filter: blur(5px);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(108, 140, 255, 0.3);
+    }
+
+    .project-card i.project-icon {
+      font-size: 1.8rem;
+      color: #6c8cff;
+      margin-bottom: 1.2rem;
+    }
+
+    .project-card h3 {
+      margin-bottom: 0.8rem;
+      font-size: 1.2rem;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      color: #a0adc0;
+      line-height: 1.6;
+    }
+
+    /* ---------- EDUCATION & OBJECTIVE ---------- */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 700px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .edu-item {
+      margin-bottom: 1.2rem;
+    }
+
+    .edu-item .edu-title {
+      font-weight: 600;
+      color: #e0e6f0;
+    }
+
+    .edu-item .edu-meta {
+      font-size: 0.9rem;
+      color: #8b99ae;
+      margin-top: 0.2rem;
+    }
+
+    .objective-text {
+      font-size: 1rem;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+
+    .objective-text strong {
+      color: #b8c7ff;
+      font-weight: 500;
+    }
+
+    .career-level {
+      display: inline-block;
+      background: #1e2532;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      color: #9aaec9;
+      margin-top: 1rem;
+      border: 1px solid rgba(108, 140, 255, 0.2);
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      text-align: center;
+      padding: 2rem 0 1rem;
+      color: #5f6c80;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      margin-top: 2rem;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      .container {
+        padding: 1.5rem 1rem;
+      }
+
+      .glass-card {
+        padding: 1.5rem;
+      }
+
+      .hero-photo {
+        flex: 0 0 100%;
+      }
+
+      .photo-frame {
+        width: 220px;
+        height: 260px;
+      }
+
+      .contact-links {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+    }
+
+    /* smooth reveal animations (optional) */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(15px);
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
   </style>
 </head>
 <body>
-
-  <!-- ===== HERO / HEADER ===== -->
-  <header class="hero">
-    <div class="container">
-      <h1>
-        <i class="fas fa-code-branch"></i> 
-        Git & GitHub <span class="text-gradient">Practice</span>
-      </h1>
-      <p>Static site ready for your first commit, push, and pull requests.</p>
-      <div class="badge">
-        <i class="fas fa-rocket"></i>  index.html · practice repo
-      </div>
-    </div>
-  </header>
-
-  <!-- ===== MAIN CONTENT ===== -->
-  <main class="container">
-    <!-- Two cards: learn git / push workflow -->
-    <div class="main-grid">
-      <!-- Card 1: Git essentials -->
-      <div class="card">
-        <i class="fas fa-git-alt"></i>
-        <h2>Git essentials</h2>
-        <p>Use these commands locally to track changes and prepare your push.</p>
-        <ul>
-          <li><i class="fas fa-check-circle"></i> <code>git init</code> – start tracking</li>
-          <li><i class="fas fa-check-circle"></i> <code>git add .</code> – stage changes</li>
-          <li><i class="fas fa-check-circle"></i> <code>git commit -m "msg"</code> – snapshot</li>
-          <li><i class="fas fa-check-circle"></i> <code>git status</code> – check state</li>
-          <li><i class="fas fa-check-circle"></i> <code>git log --oneline</code> – history</li>
-        </ul>
-        <!-- mini terminal preview -->
-        <div class="terminal">
-          <span class="line"><span class="command">$ git add .</span></span>
-          <span class="line"><span class="command">$ git commit -m "add index.html"</span></span>
-          <span class="line"><span class="comment"># ready to push!</span></span>
+  <div class="container">
+    <!-- HERO SECTION -->
+    <div class="hero fade-in">
+      <div class="hero-photo">
+        <div class="photo-frame">
+          <!-- Placeholder for the portrait: black & white photo from the description -->
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='500' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%231a1d24'/%3E%3Ccircle cx='200' cy='180' r='70' fill='%232d323d'/%3E%3Cpath d='M120 380 Q200 300 280 380 L280 440 L120 440 Z' fill='%232d323d'/%3E%3Ctext x='200' y='460' font-family='Inter, sans-serif' font-size='14' fill='%235a6272' text-anchor='middle'%3ESUMIT MISHRA%3C/text%3E%3C/svg%3E"
+               alt="Sumit Mishra portrait placeholder (black and white style)">
+          <!-- The actual image would be embedded here (b&w portrait) -->
         </div>
       </div>
-
-      <!-- Card 2: GitHub push flow -->
-      <div class="card">
-        <i class="fab fa-github"></i>
-        <h2>Push to GitHub</h2>
-        <p>Link your local repo to a remote and push your first commit.</p>
-        <ul>
-          <li><i class="fas fa-check-circle"></i> <code>git remote add origin &lt;url&gt;</code></li>
-          <li><i class="fas fa-check-circle"></i> <code>git branch -M main</code></li>
-          <li><i class="fas fa-check-circle"></i> <code>git push -u origin main</code></li>
-          <li><i class="fas fa-check-circle"></i> Create repo on GitHub first (no README)</li>
-          <li><i class="fas fa-check-circle"></i> Refresh GitHub to see index.html 🎉</li>
-        </ul>
-        <div class="terminal">
-          <span class="line"><span class="command">$ git remote add origin https://github.com/you/repo.git</span></span>
-          <span class="line"><span class="command">$ git push -u origin main</span></span>
+      <div class="hero-info">
+        <h1>Sumit Mishra</h1>
+        <div class="subhead">Aspiring AWS Cloud & DevOps Engineer · IT Fresher</div>
+        <div class="badge-row">
+          <span class="badge"><i class="fas fa-cloud" style="margin-right: 5px;"></i>AWS</span>
+          <span class="badge"><i class="fas fa-network-wired" style="margin-right: 5px;"></i>Networking</span>
+          <span class="badge"><i class="fab fa-linux" style="margin-right: 5px;"></i>Linux</span>
+          <span class="badge"><i class="fas fa-code-branch" style="margin-right: 5px;"></i>DevOps (learning)</span>
+        </div>
+        <div class="contact-links">
+          <a href="tel:6386834810"><i class="fas fa-phone-alt"></i> 6386834810</a>
+          <a href="mailto:sumitmishranelu@gmail.com"><i class="fas fa-envelope"></i> sumitmishranelu@gmail.com</a>
+          <a href="https://linkedin.com/in/sumit-mishra-0018703b3" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
+          <a href="https://github.com/sumitmishra-devops" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
         </div>
       </div>
     </div>
 
-    <!-- Push workflow details / practice steps -->
-    <div class="push-section">
-      <h2><i class="fas fa-cloud-upload-alt"></i> Step‑by‑step push workflow</h2>
-      <div class="step-list">
-        <div class="step">
-          <div class="num">Step 1</div>
-          <p><strong>Create a repo</strong> on GitHub (no README, no .gitignore).</p>
-        </div>
-        <div class="step">
-          <div class="num">Step 2</div>
-          <p>In your project folder run <code>git init</code>.</p>
-        </div>
-        <div class="step">
-          <div class="num">Step 3</div>
-          <p>Stage & commit: <code>git add .</code> then <code>git commit -m "first"</code>.</p>
-        </div>
-        <div class="step">
-          <div class="num">Step 4</div>
-          <p>Rename branch: <code>git branch -M main</code> (if needed).</p>
-        </div>
-        <div class="step">
-          <div class="num">Step 5</div>
-          <p>Add remote: <code>git remote add origin &lt;your-repo-url&gt;</code>.</p>
-        </div>
-        <div class="step">
-          <div class="num">Step 6</div>
-          <p>Push: <code>git push -u origin main</code>.</p>
-        </div>
-      </div>
-      <p style="margin-top: 1.5rem; font-size: 0.95rem; color: #475569;">
-        <i class="fas fa-lightbulb" style="color: #f59e0b;"></i>
-        <strong>Tip:</strong> Edit this <code>index.html</code>, commit, and push again to practice. 
-        You can also create a new branch: <code>git checkout -b feature</code>.
-      </p>
+    <!-- PROFESSIONAL SUMMARY -->
+    <div class="glass-card summary fade-in delay-1">
+      <h2><i class="fas fa-user-astronaut"></i> Professional Summary</h2>
+      <p>IT fresher with a Bachelor of Science degree and hands-on learning experience in computer networking, Linux fundamentals, and AWS Cloud. Practiced launching and connecting to EC2 instances, installing Nginx, hosting a custom webpage, and configuring Amazon S3 buckets, access policies, and versioning. Building further skills in AWS networking, Python scripting, and DevOps tools. Seeking an entry-level opportunity in cloud support, Linux support, network support, or junior DevOps.</p>
     </div>
 
-    <!-- small extra: reminder about .gitignore -->
-    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; background: #f1f5f9; padding: 1.2rem 1.8rem; border-radius: 20px; margin-bottom: 2.5rem; border: 1px solid #e2e8f0;">
-      <div>
-        <i class="fas fa-file-alt" style="color: #3b82f6; margin-right: 8px;"></i>
-        <strong>Optional:</strong> create a <code>.gitignore</code> to exclude files.
-      </div>
-      <div>
-        <i class="fas fa-code-branch" style="color: #8b5cf6; margin-right: 8px;"></i>
-        Practice branching: <code>git checkout -b update</code>
+    <!-- TECHNICAL SKILLS -->
+    <div class="skills-section fade-in delay-1">
+      <h2><i class="fas fa-cogs"></i> Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <div class="category-title"><i class="fas fa-network-wired"></i> Networking</div>
+          <div class="skill-tags">
+            <span>IP addressing</span><span>Subnetting</span><span>Routing & switching</span><span>VLAN</span><span>VTP</span><span>Telnet</span><span>Basic troubleshooting</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="category-title"><i class="fab fa-linux"></i> Linux</div>
+          <div class="skill-tags">
+            <span>Command line</span><span>File & directory ops</span><span>Basic administration</span><span>Nginx install & config</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="category-title"><i class="fas fa-cloud"></i> AWS</div>
+          <div class="skill-tags">
+            <span>EC2</span><span>S3</span><span>SSH connection</span><span>Security groups</span><span>Bucket policies</span><span>Versioning</span><span>EC2–S3 integration</span>
+          </div>
+        </div>
+        <div class="skill-category learning">
+          <div class="category-title"><i class="fas fa-graduation-cap"></i> Currently learning</div>
+          <div class="skill-tags">
+            <span>VPC & CIDR</span><span>Python scripting</span><span>Docker</span><span>Jenkins</span><span>Terraform</span><span>Kubernetes</span>
+          </div>
+        </div>
       </div>
     </div>
-  </main>
 
-  <!-- ===== FOOTER ===== -->
-  <footer>
-    <div class="container">
-      <p>
-        <i class="fas fa-heart" style="color: #ef4444;"></i> 
-        Built for Git & GitHub practice · 
-        <a href="https://docs.github.com/en/get-started/quickstart" target="_blank">GitHub Quickstart</a> · 
-        <a href="#" onclick="alert('Now edit index.html, commit, and push! 🚀'); return false;">click for tip</a>
-      </p>
-      <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.8;">
-        index.html · static site ready for push
-      </p>
+    <!-- PROJECTS & LABS -->
+    <div class="projects-section fade-in delay-2">
+      <h2><i class="fas fa-flask"></i> Hands-on Projects & Labs</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <i class="fas fa-server project-icon"></i>
+          <h3>EC2 Web Server Deployment with Nginx</h3>
+          <p>Launched an EC2 instance; connected through SSH; installed Nginx; hosted a custom HTML webpage; practiced HTTP access and security group configuration.</p>
+        </div>
+        <div class="project-card">
+          <i class="fas fa-database project-icon"></i>
+          <h3>Amazon S3 Bucket Management</h3>
+          <p>Created buckets; practiced public and private access settings, bucket policies, versioning, regional bucket access, and connecting S3 storage with EC2.</p>
+        </div>
+        <div class="project-card">
+          <i class="fas fa-diagram-project project-icon"></i>
+          <h3>Networking Practice Labs</h3>
+          <p>Practiced IP addressing, subnetting, routing and switching concepts, VLAN and VTP configuration, and Telnet connectivity.</p>
+        </div>
+      </div>
     </div>
-  </footer>
 
-  <!-- tiny script just for fun, doesn't affect git practice -->
+    <!-- EDUCATION & CAREER OBJECTIVE -->
+    <div class="two-col fade-in delay-2">
+      <div class="glass-card" style="padding: 1.8rem;">
+        <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+        <div class="edu-item">
+          <div class="edu-title">Bachelor of Science (B.Sc.) — 2026</div>
+          <div class="edu-meta">Dr. Ram Manohar Lohia Avadh University</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-title">Class XII — 2023</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-title">Class X — 2021</div>
+        </div>
+      </div>
+      <div class="glass-card" style="padding: 1.8rem;">
+        <h2><i class="fas fa-bullseye"></i> Career Objective</h2>
+        <div class="objective-text">
+          Seeking an entry-level role as a <strong>Network Support Engineer</strong>, <strong>Linux Support Engineer</strong>, <strong>Cloud Support Engineer</strong>, or <strong>Junior DevOps Engineer</strong> to apply foundational technical knowledge, strengthen practical skills, and contribute to IT infrastructure projects.
+        </div>
+        <div class="career-level"><i class="fas fa-briefcase" style="margin-right: 6px;"></i>Fresher / Entry-level · Target: AWS Cloud, IT Infrastructure, Networking & DevOps</div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <p>© 2026 Sumit Mishra · Built with <i class="fas fa-heart" style="color: #6c8cff;"></i> for cloud & code</p>
+    </div>
+  </div>
+
+  <!-- tiny JS for smooth scroll (if needed) and future interactions -->
   <script>
-    // Just a friendly console reminder (optional)
-    console.log('🚀 Git & GitHub practice site ready. Edit, commit, push!');
+    (function() {
+      // Just a simple console greet – can be extended.
+      console.log('Sumit Mishra · AWS Cloud & DevOps portfolio');
+      
+      // Add 'active' class on hover for project cards (already in CSS)
+      // Optional: smooth scroll for anchor links (none currently, but safe)
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    })();
   </script>
 </body>
 </html>
